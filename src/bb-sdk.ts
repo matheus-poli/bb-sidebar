@@ -24,6 +24,7 @@ import {
   LIFECYCLE_TAG,
   PROJECT_COLORS_TAG,
   PROJECTS_TAG,
+  WORKSPACES_TAG,
   SIDE_CHATS_TAG,
   SIDEBAR_SETTINGS_TAG,
 } from "./rpc-tags";
@@ -174,6 +175,7 @@ const sidebarReads = {
   getProjectColors: taggedRead<"getProjectColors">([PROJECT_COLORS_TAG]),
   getSidebarSettings: taggedRead<"getSidebarSettings">([SIDEBAR_SETTINGS_TAG]),
   listProjects: taggedRead<"listProjects">([PROJECTS_TAG]),
+  getWorkspaceScope: taggedRead<"getWorkspaceScope">([WORKSPACES_TAG]),
   listInboxOrder: taggedRead<"listInboxOrder">([INBOX_ORDER_TAG]),
   listLifecycle: taggedRead<"listLifecycle">([LIFECYCLE_TAG]),
   // Settling or waking a source thread changes which side chats are listed.

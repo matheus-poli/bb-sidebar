@@ -39,6 +39,7 @@ import { useWorkingSince } from "./useWorkingSince";
 import { useSidebarSettings } from "./useSidebarSettings";
 import { useThreadsWithSideChats } from "./useSideChats";
 import { useProjectScope } from "./useProjectScope";
+import { useWorkspaceFilter } from "./useWorkspaceFilter";
 import { threadDisplayTitle } from "./inbox";
 import { movePinnedIdByOffset, orderPinnedThreads, rebaseMovedId } from "./pinned-order";
 import { parseConfiguredSnoozePresets } from "./lifecycle";
@@ -114,7 +115,8 @@ function ThreadInboxContent({
   );
   const dockShelvesEnabled = sidebarSettings?.dockShelves ?? DEFAULT_SIDEBAR_SETTINGS.dockShelves;
   const workingShelfEnabled = sidebarSettings?.workingShelf ?? DEFAULT_SIDEBAR_SETTINGS.workingShelf;
-  const [scope, setScope] = useProjectScope({ projects, status });
+  const [savedScope, setScope] = useProjectScope({ projects, status });
+  const { scope, workspaceFilter } = useWorkspaceFilter(projects, savedScope);
   const now = useQuantizedNow();
   const projectNameById = useMemo(() => new Map(projects.map((project) => [project.id, project.name])), [projects]);
   const [expandedChildParentIds, setExpandedChildParentIds] = usePersistedPreference(
@@ -171,6 +173,7 @@ function ThreadInboxContent({
     renamingShelfLocks,
     scope,
     threads,
+    workspaceFilter,
     workingShelfEnabled,
   });
   useCollapseChildrenOnSettle(settled, lifecycle, setExpandedChildParentIds);
@@ -474,6 +477,7 @@ function ThreadInboxContent({
           settled: { threads: settled, visibleThreads: visibleSettled },
         }}
         scope={scope}
+        workspaceFilter={workspaceFilter}
         reorderAnnouncement={reorderAnnouncement}
         attachScrollFadeRef={attachScrollFadeRef}
         status={status}

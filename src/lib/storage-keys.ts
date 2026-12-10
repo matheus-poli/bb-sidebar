@@ -4,6 +4,8 @@ export const STORAGE_KEYS = {
   workingSince: { key: "bb-sidebar:working-since:v1", evictionPriority: 10 },
   // Last RPC inbox order.
   inboxOrder: { key: "bb-sidebar:inbox-order-cache:v1", evictionPriority: 20 },
+  // Last Workspaces plugin scope, so a reload does not flash every project.
+  workspaceScope: { key: "bb-sidebar:workspace-scope-cache:v1", evictionPriority: 25 },
   // Last RPC lifecycle rows.
   lifecycle: { key: "bb-sidebar:lifecycle-cache:v1", evictionPriority: 30 },
   // Expanded child parent IDs.

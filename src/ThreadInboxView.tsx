@@ -38,6 +38,8 @@ interface ShelfThreads {
 interface ThreadInboxViewProps {
   shelves: Record<"pinned" | "inbox" | "working" | "inactive" | "snoozed" | "parked" | "settled", ShelfThreads>;
   scope: readonly string[];
+  /** The Workspaces plugin's active workspace; the picker offers only its projects. */
+  workspaceFilter: ((projectId: string) => boolean) | null;
   reorderAnnouncement: string;
   attachScrollFadeRef: (node: HTMLDivElement | null) => void;
   status: ReturnType<typeof useSidebarThreads>["status"];
@@ -65,6 +67,7 @@ interface ThreadInboxViewProps {
 export function ThreadInboxView({
   shelves,
   scope,
+  workspaceFilter,
   reorderAnnouncement,
   attachScrollFadeRef,
   status,
@@ -92,7 +95,7 @@ export function ThreadInboxView({
   return (
     <div data-bb-sidebar-root="" className="flex min-h-0 flex-1 flex-col">
       {/* Project scope is plugin-owned; New thread lives in bb's chrome. */}
-      <ProjectScopeControls scope={scope} pins={pins} onToggleScope={toggleScope} />
+      <ProjectScopeControls scope={scope} pins={pins} onToggleScope={toggleScope} workspaceFilter={workspaceFilter} />
 
       <p role="status" aria-live="polite" className="sr-only">
         {reorderAnnouncement}

@@ -25,6 +25,8 @@ interface InboxShelfThreadsOptions {
   renamingShelfLocks: ReadonlyMap<string, "active" | "working" | "inactive">;
   scope: readonly string[];
   threads: readonly PluginSidebarThread[];
+  /** The Workspaces plugin's active workspace; null shows every project. */
+  workspaceFilter: ((projectId: string) => boolean) | null;
   workingShelfEnabled: boolean;
 }
 
@@ -38,12 +40,14 @@ export function useInboxShelfThreads({
   renamingShelfLocks,
   scope,
   threads,
+  workspaceFilter,
   workingShelfEnabled,
 }: InboxShelfThreadsOptions) {
   const isWorking = useWorkingForDisplay();
   return useMemo(() => {
     const allVisible = visibleInboxThreads(threads);
-    const scoped = filterByProjects(allVisible, scope);
+    const inWorkspace = workspaceFilter ? allVisible.filter((thread) => workspaceFilter(thread.projectId)) : allVisible;
+    const scoped = filterByProjects(inWorkspace, scope);
     // Children are listed inside their parent's row instead of the flat list;
     // an orphan whose parent is not on screen stays here.
     const visible = hideChildrenOfVisibleParents(scoped);
@@ -129,6 +133,7 @@ export function useInboxShelfThreads({
     renamingShelfLocks,
     scope,
     threads,
+    workspaceFilter,
     workingShelfEnabled,
   ]);
 }

@@ -16,12 +16,19 @@ export function ProjectScopeControls({
   scope,
   pins,
   onToggleScope,
+  workspaceFilter,
 }: {
   scope: readonly string[];
   pins: ReturnType<typeof usePinnedProjects>;
   onToggleScope: (id: string) => void;
+  workspaceFilter: ((projectId: string) => boolean) | null;
 }) {
-  const { projects, projectIconRevision } = useInboxEnvironment();
+  const environment = useInboxEnvironment();
+  const { projectIconRevision } = environment;
+  // Pins stay saved for every project; the picker and shortcuts show the active workspace's.
+  const projects = workspaceFilter
+    ? environment.projects.filter((project) => workspaceFilter(project.id))
+    : environment.projects;
   const { setScope } = useInboxActions();
   const { pinnedProjects, toggleProjectPin, moveProjectPin } = pins;
   const [draggingId, setDraggingId] = useState<string | null>(null);

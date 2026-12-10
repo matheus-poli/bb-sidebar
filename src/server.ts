@@ -13,6 +13,7 @@ import { createServerProjectIcons } from "./server-project-icons";
 import { PROJECT_ICON_MISSING_HEADER } from "./project-icons";
 import { createServerProjectColors } from "./server-project-colors";
 import { createServerProjectManagement } from "./server-project-management";
+import { createServerWorkspaces } from "./server-workspaces";
 import { createServerSettleCleanup } from "./server-settle-cleanup";
 import { createServerSettleActions } from "./server-settle-actions";
 import { createServerPolicy } from "./server-policy";
@@ -189,7 +190,8 @@ export default async function plugin(bb: BbPluginApi) {
   });
   const rateLimits = createServerRateLimits(ctx, lifecycle);
   const sideChats = createServerSideChats(ctx, lifecycle);
-  ctx.bb.rpc.register(bbSidebarRpcContract, { ...handlers, ...rateLimits, ...sideChats });
+  const workspaces = createServerWorkspaces(ctx);
+  ctx.bb.rpc.register(bbSidebarRpcContract, { ...handlers, ...rateLimits, ...sideChats, ...workspaces.handlers });
   ctx.bb.cli.register(createServerCli(lifecycle, handlers, rateLimits.getThreadLimits));
   // New or resumed child work reopens the ancestor path, keeping its existing
   // sidebar nesting reachable. Siblings retain their own settled state.

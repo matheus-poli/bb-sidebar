@@ -405,6 +405,21 @@ export const bbSidebarRpcContract = defineRpcContract({
       })
       .strict(),
   },
+  getWorkspaceScope: {
+    input: z.object({}).strict(),
+    output: z
+      .object({
+        active: z.string().nullable(),
+        defaultWorkspaceId: z.string().nullable(),
+        projectWorkspaces: z.record(z.string(), z.string()),
+      })
+      .strict(),
+  },
+  // Called by the Workspaces plugin on every change, with its { active, hidden }.
+  workspacesChanged: {
+    input: z.object({ active: z.string().nullable(), hidden: z.array(z.string()) }),
+    output: z.object({ ok: z.literal(true) }).strict(),
+  },
   renameProject: {
     input: z.object({ projectId: projectIdSchema, name: z.string().trim().min(1).max(500) }).strict(),
     output: z.object({ ok: z.literal(true) }).strict(),
